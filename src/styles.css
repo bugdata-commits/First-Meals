@@ -72,28 +72,33 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
 .hero { display:block; min-height:750px; position:relative; isolation:isolate; padding-top:150px; padding-bottom:70px; }
 .hero-copy { width:min(68%, 840px); padding:24px 4vw 24px 0; }
 .hero-media { position:absolute; z-index:-1; inset:0; width:100%; height:100%; padding:0; box-shadow:none; }
-.hero-media img { width:100%; height:100%; max-width:none; object-fit:cover; object-position:center; }
-.hero-media::before { inset:0; border:0; background:linear-gradient(90deg, var(--paper) 0%, rgba(255,248,237,.96) 29%, rgba(255,248,237,.82) 43%, rgba(255,248,237,.18) 70%, transparent 100%); }
+.hero-media img { width:100%; height:100%; max-width:none; object-fit:contain; object-position:center; background:var(--paper); }
+.hero-media::before { inset:0; border:0; background:linear-gradient(90deg, rgba(255,248,237,.82) 0%, rgba(255,248,237,.72) 29%, rgba(255,248,237,.42) 43%, rgba(255,248,237,.08) 70%, transparent 100%); }
 .menu-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:34px; align-items:stretch; }
-.menu-card { grid-template-columns:132px minmax(0,1fr); gap:0 18px; align-content:start; padding:24px 0; min-width:0; }
-.menu-product-image { grid-column:1; grid-row:1 / span 2; display:block; width:100%; height:132px; object-fit:cover; object-position:center; background:#f2e8d9; }
-.menu-card .menu-item-main { grid-column:2; display:flex; min-width:0; flex-direction:column; align-items:flex-start; gap:8px; }
+.menu-card { grid-template-columns:minmax(0,1fr); gap:0; align-content:start; padding:16px; border:1px solid rgba(16,12,10,.1); background:rgba(255,250,242,.36); min-width:0; }
+.menu-product-image { grid-column:1; grid-row:auto; display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:center; background:#f2e8d9; }
+.menu-card .menu-item-main { grid-column:1; display:flex; min-width:0; flex-direction:column; align-items:flex-start; gap:8px; padding-top:14px; }
 .menu-card .menu-item-main h3 { margin:0; font-size:clamp(19px,2vw,25px); }
 .menu-card .menu-item-main p { max-width:100%; }
 .menu-card .menu-tag { justify-self:auto; margin:0; }
-.menu-card-action { grid-column:2; flex-direction:row; justify-content:space-between; align-items:center; margin-top:14px; }
+.menu-card-action { grid-column:1; flex-direction:row; justify-content:space-between; align-items:center; margin-top:14px; }
 .menu-card-action strong { text-align:left; }
 @media (max-width:800px) {
   .hero { display:block; min-height:0; padding-top:130px; padding-bottom:72px; }
   .hero-copy { position:relative; z-index:2; width:auto; padding:0; }
   .hero-media { position:absolute; z-index:-1; inset:0; width:100%; height:100%; min-height:0; margin:0; padding:0; box-shadow:none; }
-  .hero-media img { width:100%; height:100%; max-width:none; object-fit:cover; object-position:66% center; }
-  .hero-media::before { inset:0; border:0; background:linear-gradient(180deg, rgba(255,248,237,.92) 0%, rgba(255,248,237,.84) 52%, rgba(255,248,237,.9) 100%); }
-  .menu-list { grid-template-columns:1fr; }
-  .menu-card { grid-template-columns:112px minmax(0,1fr); gap:0 15px; }
-  .menu-product-image { height:112px; }
+  .hero-media img { width:100%; height:100%; max-width:none; object-fit:contain; object-position:center; }
+  .hero-media::before { inset:0; border:0; background:linear-gradient(180deg, rgba(255,248,237,.62) 0%, rgba(255,248,237,.44) 52%, rgba(255,248,237,.7) 100%); }
+  .menu-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px; row-gap:10px; }
+  .menu-card { grid-template-columns:minmax(0,1fr); gap:0; padding:10px; }
+  .menu-product-image { height:auto; aspect-ratio:1/1; }
+  .menu-card .menu-item-main h3 { font-size:clamp(15px,4.5vw,19px); }
+  .menu-card-action { grid-column:1; flex-direction:column; align-items:stretch; gap:8px; margin-top:12px; }
+  .menu-card-action strong { font-size:11px; }
+  .menu-card-action .add-order { width:100%; justify-content:center; }
 }
 @media (max-width:380px) {
-  .menu-card { grid-template-columns:90px minmax(0,1fr); gap:0 12px; }
-  .menu-product-image { height:96px; }
+  .menu-list { column-gap:9px; }
+  .menu-card { padding:8px; }
+  .menu-card .menu-item-main h3 { font-size:15px; }
 }
