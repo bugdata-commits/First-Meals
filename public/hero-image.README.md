@@ -1,5 +1,5 @@
 # Quick Mart hero image
 
-Add the owner-provided hero image here as `public/hero.jpg`.
+The owner-provided hero image is now stored here as `public/hero.png`.
 
-The homepage already references `/hero.jpg` and will use it automatically as the large hero background. A landscape image with a little breathing room around the food or dining scene will work best.
+The homepage references `/hero.png` and displays the complete artwork at its native 1672 × 941 aspect ratio. It is intentionally not cropped on small screens.

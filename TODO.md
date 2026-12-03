@@ -3,8 +3,8 @@
 - [x] Deliver a warm, modern restaurant homepage for Quick Mart in Bulawayo, Zimbabwe.
   - [x] Present the restaurant name, local positioning and primary call to action.
   - [x] Use a responsive mobile-first layout with food-focused typography, color and spacing.
-- [x] Add a prominent hero image area ready for the owner-provided image.
-  - [x] The hero automatically loads `public/hero.jpg` when the image is added.
+- [x] Add the owner-provided hero image as the prominent homepage hero.
+  - [x] The full `public/hero.png` artwork remains visible on desktop and mobile without cropping.
 - [x] Add a Quick Mart brand introduction and local story section.
 - [x] Add curated menu highlights with descriptions and a pricing-ready structure.
   - [ ] Confirm final menu items and prices with the Quick Mart team.
@@ -13,4 +13,4 @@
   - [ ] Confirm exact opening hours.
 - [x] Add a contact section with space for phone, email and social links.
   - [ ] Add verified phone, email and social URLs when supplied by the owner.
-- [ ] Replace the hero placeholder copy after `public/hero.jpg` is added, if desired.
+- [x] Tune the site palette to the hero artwork’s warm cream, near-black, red and golden-yellow brand colors.
