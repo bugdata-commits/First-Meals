@@ -1,5 +1,3 @@
-import './styles.css';
-
 const menuItems = [
   { id: 'quick-burger', number: '01', name: 'The Quick Mart Burger', category: 'burgers', tag: 'City favourite', description: 'A proper hand-held with crisp edges, soft bread and the kind of sauce you come back for.', price: null },
   { id: 'burger-combo', number: '02', name: 'Burger, Chips & Coke', category: 'burgers', tag: 'The classic', description: 'The classic combo — simple, satisfying and already part of the Quick Mart story.', price: null },
