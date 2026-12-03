@@ -102,3 +102,14 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
   .menu-card { padding:8px; }
   .menu-card .menu-item-main h3 { font-size:15px; }
 }
+
+
+/* Final approved hero artwork: display the complete supplied poster unchanged. */
+.hero { display:block; width:100%; max-width:1280px; min-height:0; margin:0 auto; padding:96px 0 0; position:relative; isolation:auto; }
+.hero-copy { display:none; }
+.hero-media { position:relative; z-index:auto; inset:auto; width:100%; height:auto; min-height:0; margin:0; padding:0; box-shadow:none; background:none; }
+.hero-media::before { display:none; }
+.hero-media img { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:1672/941; object-fit:contain; object-position:center; background:none; box-shadow:none; }
+@media (max-width:800px) {
+  .hero { padding:80px 0 0; }
+}
