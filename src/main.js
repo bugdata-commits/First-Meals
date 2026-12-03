@@ -1,5 +1,5 @@
 const menuItems = [
-  { id: 'quick-burger', name: 'The Quick Mart Burger', category: 'burgers', tag: 'Burgers', description: 'A classic burger with fresh toppings, pictured as served.', image: 'burger-classic.webp', imageAlt: 'Beef burger with lettuce, tomato and onion', price: null },
+  { id: 'quick-burger', name: 'Burger', category: 'burgers', tag: 'Burgers', description: 'A classic burger with fresh toppings, pictured as served.', image: 'burger-classic.webp', imageAlt: 'Beef burger with lettuce, tomato and onion', price: null },
   { id: 'burger-combo', name: 'Burger & Chips', category: 'burgers', tag: 'Burgers', description: 'A burger with a side of golden chips.', image: 'burger-and-chips.webp', imageAlt: 'Burger served with golden chips', price: null },
   { id: 'beef-stew-rice', name: 'Beef Stew & Rice', category: 'plates', tag: 'Plates', description: 'A homestyle bowl of stew and rice.', image: 'beef-stew-rice.webp', imageAlt: 'Bowl of beef stew with rice', price: null },
   { id: 'chicken-rice', name: 'Chicken & Rice', category: 'plates', tag: 'Plates', description: 'A hearty chicken-and-rice plate.', image: 'chicken-rice.webp', imageAlt: 'Chicken served with rice and greens', price: null },
