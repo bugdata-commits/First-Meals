@@ -1,3 +1,5 @@
+const WHATSAPP_ORDER_NUMBER = '263717726210';
+
 const menuItems = [
   { id: 'quick-burger', name: 'Burger', category: 'burgers', tag: 'Burgers', description: 'A classic burger with fresh toppings, pictured as served.', image: 'burger-classic.webp', imageAlt: 'Beef burger with lettuce, tomato and onion', price: null },
   { id: 'burger-combo', name: 'Burger & Chips', category: 'burgers', tag: 'Burgers', description: 'A burger with a side of golden chips.', image: 'burger-and-chips.webp', imageAlt: 'Burger served with golden chips', price: null },
@@ -109,7 +111,7 @@ document.querySelector('[data-send-order]')?.addEventListener('click', () => {
     return `${quantity} × ${item.name}`;
   });
   const message = [`Hello Quick Mart, I'd like to place an order.`, `Name: ${customerName}`, '', ...lines, notes ? `\nNotes: ${notes}` : '', '', 'Please confirm availability, total and pickup or delivery details.'].filter(Boolean).join('\n');
-  window.open(`https://wa.me/263714771107?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  window.open(`https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 
 document.querySelector('[data-year]')?.replaceChildren(String(new Date().getFullYear()));
