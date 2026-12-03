@@ -1,15 +1,19 @@
 const menuItems = [
-  { id: 'quick-burger', number: '01', name: 'The Quick Mart Burger', category: 'burgers', tag: 'City favourite', description: 'A proper hand-held with crisp edges, soft bread and the kind of sauce you come back for.', price: null },
-  { id: 'burger-combo', number: '02', name: 'Burger, Chips & Coke', category: 'burgers', tag: 'The classic', description: 'The classic combo — simple, satisfying and already part of the Quick Mart story.', price: null },
-  { id: 'market-bowl', number: '03', name: 'The Market Bowl', category: 'plates', tag: 'Fresh pick', description: 'Colour, crunch and a warm centre, built around what sounds good today.', price: null },
-  { id: 'home-plate', number: '04', name: 'Home-style Plate', category: 'plates', tag: 'Comfort food', description: 'A generous plate for slow lunches, quick breaks and everything in between.', price: null },
-  { id: 'chicken-chips', number: '05', name: 'Chicken & Chips', category: 'plates', tag: 'Made to order', description: 'Tender, golden and ready for a proper Bulawayo appetite.', price: null },
-  { id: 'extra-chips', number: '06', name: 'Golden Chips', category: 'sides', tag: 'Add on', description: 'Crisp, warm and made for sharing — or not sharing.', price: null },
-  { id: 'fresh-salad', number: '07', name: 'Fresh Side Salad', category: 'sides', tag: 'Fresh pick', description: 'A bright, crunchy side to balance the plate.', price: null },
-  { id: 'coke', number: '08', name: 'Coke', category: 'drinks', tag: 'Classic', description: 'The cool finish to a very good meal.', price: null },
-  { id: 'fresh-juice', number: '09', name: 'Fresh Juice', category: 'drinks', tag: 'Chilled', description: 'A bright, refreshing pour for the table.', price: null },
+  { id: 'quick-burger', name: 'The Quick Mart Burger', category: 'burgers', tag: 'Burgers', description: 'A classic burger with fresh toppings, pictured as served.', image: 'burger-classic.webp', imageAlt: 'Beef burger with lettuce, tomato and onion', price: null },
+  { id: 'burger-combo', name: 'Burger & Chips', category: 'burgers', tag: 'Burgers', description: 'A burger with a side of golden chips.', image: 'burger-and-chips.webp', imageAlt: 'Burger served with golden chips', price: null },
+  { id: 'beef-stew-rice', name: 'Beef Stew & Rice', category: 'plates', tag: 'Plates', description: 'A homestyle bowl of stew and rice.', image: 'beef-stew-rice.webp', imageAlt: 'Bowl of beef stew with rice', price: null },
+  { id: 'chicken-rice', name: 'Chicken & Rice', category: 'plates', tag: 'Plates', description: 'A hearty chicken-and-rice plate.', image: 'chicken-rice.webp', imageAlt: 'Chicken served with rice and greens', price: null },
+  { id: 'home-plate', name: 'Home-style Plate', category: 'plates', tag: 'Plates', description: 'A generous plate of rice, chicken and greens.', image: 'home-style-plate.webp', imageAlt: 'Home-style plate with chicken, rice and greens', price: null },
+  { id: 'rice-and-stew', name: 'Rice & Stew Plate', category: 'plates', tag: 'Plates', description: 'Rice served with a savoury stew and greens.', image: 'rice-and-stew.webp', imageAlt: 'Rice with a savoury stew and greens', price: null },
+  { id: 'quick-hot-dog', name: 'Quick Mart Hot Dog', category: 'burgers', tag: 'Quick bites', description: 'A hot dog topped with sauce and served in a soft roll.', image: 'hot-dog.webp', imageAlt: 'Hot dog with sauce in a soft roll', price: null },
+  { id: 'sausages-chips', name: 'Sausages & Chips', category: 'sides', tag: 'Sides', description: 'Sausages served with a generous portion of chips.', image: 'sausages-and-chips.webp', imageAlt: 'Sausages and golden chips on a plate', price: null },
+  { id: 'soft-drinks', name: 'Soft Drinks', category: 'drinks', tag: 'Drinks', description: 'Ask the team which cold drinks are available today.', image: 'soft-drinks.webp', imageAlt: 'Assorted bottled soft drinks', price: null },
+  { id: 'bottled-drinks', name: 'Bottled Drinks', category: 'drinks', tag: 'Drinks', description: 'A selection of chilled bottled drinks.', image: 'bottled-drinks.webp', imageAlt: 'Colourful bottled drinks in a fridge', price: null },
+  { id: 'orange-juice', name: 'Orange Juice', category: 'drinks', tag: 'Drinks', description: 'Orange juice in a carton.', image: 'orange-juice.webp', imageAlt: 'Carton of orange juice', price: null },
+  { id: 'tropical-juice', name: 'Tropical Fruit Juice', category: 'drinks', tag: 'Drinks', description: 'Tropical fruit juice in a carton.', image: 'tropical-juice.webp', imageAlt: 'Carton of tropical fruit juice', price: null },
 ];
 
+const productImageRoot = import.meta.env?.PROD ? './products/' : './public/products/';
 const cart = new Map();
 const menuList = document.querySelector('[data-menu-list]');
 const cartCount = document.querySelector('[data-cart-count]');
@@ -34,9 +38,9 @@ function renderMenu(filter = 'all') {
   const visibleItems = menuItems.filter((item) => filter === 'all' || item.category === filter);
   menuList.innerHTML = visibleItems.map((item) => `
     <article class="menu-item menu-card" data-category="${item.category}">
-      <div class="menu-number">${item.number}</div>
-      <div class="menu-item-main"><h3>${item.name}</h3><p>${item.description}</p><span class="menu-tag">${item.tag}</span></div>
-      <div class="menu-card-action"><strong>${priceLabel(item)}</strong><button class="add-order" type="button" data-add-item="${item.id}">Add <span aria-hidden="true">+</span></button></div>
+      <img class="menu-product-image" src="${productImageRoot}${item.image}" alt="${item.imageAlt}" width="320" height="260" loading="lazy" />
+      <div class="menu-item-main"><span class="menu-tag">${item.tag}</span><h3>${item.name}</h3><p>${item.description}</p></div>
+      <div class="menu-card-action"><strong>${priceLabel(item)}</strong><button class="add-order" type="button" data-add-item="${item.id}" aria-label="Add ${item.name} to your order">Add <span aria-hidden="true">+</span></button></div>
     </article>
   `).join('');
   menuList.querySelectorAll('[data-add-item]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.addItem)));
