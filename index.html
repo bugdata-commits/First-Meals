@@ -78,28 +78,24 @@
               <p class="display-kicker">The good part.</p>
               <h2>Favourites,<br /><em>done right.</em></h2>
             </div>
-            <p class="section-intro">A content-ready first look at the Quick Mart table. Final menu items and prices can be added here once confirmed by the team.</p>
+            <p class="section-intro">Browse the counter, choose your favourites and send your order straight to the Quick Mart team on WhatsApp.</p>
           </div>
           <div class="menu-tabs" role="tablist" aria-label="Menu categories">
             <button class="menu-tab is-active" role="tab" aria-selected="true" data-filter="all">All day</button>
-            <button class="menu-tab" role="tab" aria-selected="false" data-filter="familiar">Familiar</button>
-            <button class="menu-tab" role="tab" aria-selected="false" data-filter="fresh">Fresh picks</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-filter="burgers">Burgers</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-filter="plates">Plates</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-filter="sides">Sides</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-filter="drinks">Drinks</button>
           </div>
-          <div class="menu-list">
-            <article class="menu-item" data-category="familiar">
-              <div class="menu-number">01</div><div class="menu-item-main"><h3>The Quick Mart Burger</h3><p>A proper hand-held with crisp edges, soft bread and the kind of sauce you come back for.</p><span class="menu-tag">City favourite</span></div><div class="menu-item-mark">↗</div>
-            </article>
-            <article class="menu-item" data-category="familiar">
-              <div class="menu-number">02</div><div class="menu-item-main"><h3>Burger, Chips &amp; Coke</h3><p>The classic combo — simple, satisfying and already part of the Quick Mart story.</p><span class="menu-tag">The classic</span></div><div class="menu-item-mark">↗</div>
-            </article>
-            <article class="menu-item" data-category="fresh">
-              <div class="menu-number">03</div><div class="menu-item-main"><h3>The Market Bowl</h3><p>Colour, crunch and a warm centre, built around what sounds good today.</p><span class="menu-tag">Fresh pick</span></div><div class="menu-item-mark">↗</div>
-            </article>
-            <article class="menu-item" data-category="familiar">
-              <div class="menu-number">04</div><div class="menu-item-main"><h3>Home-style plate</h3><p>A generous plate for slow lunches, quick breaks and everything in between.</p><span class="menu-tag">Comfort food</span></div><div class="menu-item-mark">↗</div>
-            </article>
-          </div>
-          <div class="menu-note"><span class="note-icon">+</span><p><strong>Prices coming soon.</strong> Ask the team for today's full menu and specials.</p></div>
+          <div class="menu-list" data-menu-list aria-live="polite"></div>
+          <div class="menu-note"><span class="note-icon">+</span><p><strong>Prices are confirmed by the team.</strong> Add your choices, then send the order on WhatsApp for availability and total.</p></div>
+          <div class="order-bar"><div><span class="order-bar-kicker">Your order</span><strong><span data-cart-count>0</span> items selected</strong></div><button class="button button-dark" type="button" data-open-cart>Review order <span aria-hidden="true">→</span></button></div>
+          <aside class="order-drawer" data-order-drawer aria-hidden="true" aria-labelledby="order-title">
+            <div class="order-drawer-head"><div><span class="display-kicker">Quick checkout</span><h3 id="order-title">Your order.</h3></div><button class="drawer-close" type="button" data-close-cart aria-label="Close order">×</button></div>
+            <div class="order-lines" data-order-lines><p class="empty-order">Your order is empty. Add a favourite from the menu to get started.</p></div>
+            <div class="order-form"><label for="customer-name">Your name</label><input id="customer-name" type="text" placeholder="e.g. Sibongile" autocomplete="name" /><label for="order-notes">Notes for the team <span>(optional)</span></label><textarea id="order-notes" rows="3" placeholder="Pickup time, swaps or special requests"></textarea><button class="button button-wa" type="button" data-send-order>Send order on WhatsApp <span aria-hidden="true">↗</span></button><p class="order-disclaimer">WhatsApp order handoff to <strong>+263 71 477 1107</strong>. The team will confirm availability, price and pickup or delivery details.</p></div>
+          </aside>
+          <div class="order-backdrop" data-close-cart></div>
         </section>
 
         <section class="visit-section section-pad" id="visit">
