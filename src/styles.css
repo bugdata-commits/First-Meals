@@ -192,3 +192,11 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
   .story-brand-marquee-track { animation:none !important; transform:none !important; }
   .story-brand-marquee-group:not(:first-child) { display:none; }
 }
+@media (max-width:800px) {
+  .story-body { max-width:none; }
+  .story-brand-marquee {
+    width:100vw;
+    max-width:none;
+    margin-left:calc(50% - 50vw);
+  }
+}
