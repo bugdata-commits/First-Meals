@@ -158,3 +158,37 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
   letter-spacing:0;
 }
 .footer-company-credit strong { color:var(--white); font-weight:600; }
+
+.story-brand-marquee {
+  width:100%;
+  max-width:390px;
+  margin:0 0 22px;
+  overflow:hidden;
+  padding:10px 0;
+  background:var(--tomato);
+  color:var(--white);
+}
+.story-brand-marquee-track {
+  display:flex;
+  width:max-content;
+  animation:brand-credit-scroll 18s linear infinite;
+}
+.story-brand-marquee-group {
+  display:flex;
+  flex:none;
+  align-items:center;
+  gap:20px;
+  padding-right:20px;
+  white-space:nowrap;
+  text-transform:uppercase;
+  font:700 10px/1.4 var(--sans);
+  letter-spacing:.11em;
+}
+.story-brand-marquee-group i { color:var(--gold); font-style:normal; font-size:13px; }
+@keyframes brand-credit-scroll {
+  to { transform:translateX(-50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .story-brand-marquee-track { animation:none !important; transform:none !important; }
+  .story-brand-marquee-group:not(:first-child) { display:none; }
+}
