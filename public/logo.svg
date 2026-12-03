@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Quick Mart mark</title>
+  <desc id="desc">A cream Q and M monogram in a dark circle.</desc>
+  <circle cx="128" cy="128" r="124" fill="#1d1c19"/>
+  <circle cx="128" cy="128" r="87" fill="none" stroke="#f4efe6" stroke-width="5"/>
+  <path d="M101 92c-13 8-20 21-20 37 0 26 18 43 43 43 8 0 15-2 21-5l14 15" fill="none" stroke="#f4efe6" stroke-width="13" stroke-linecap="round"/>
+  <path d="M140 105v66M140 171l28-66 28 66M151 145h34" fill="none" stroke="#cc5037" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
