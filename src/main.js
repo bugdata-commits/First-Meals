@@ -182,19 +182,6 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-const marqueeToggle = document.querySelector('[data-marquee-toggle]');
-const marqueeTrack = document.querySelector('.story-brand-marquee-track');
-if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && marqueeToggle) {
-  marqueeToggle.hidden = true;
-}
-marqueeToggle?.addEventListener('click', () => {
-  const paused = marqueeToggle.getAttribute('aria-pressed') !== 'true';
-  marqueeToggle.setAttribute('aria-pressed', String(paused));
-  marqueeToggle.setAttribute('aria-label', paused ? 'Resume scrolling brand message' : 'Pause scrolling brand message');
-  marqueeToggle.textContent = paused ? 'Play' : 'Pause';
-  if (marqueeTrack) marqueeTrack.style.animationPlayState = paused ? 'paused' : 'running';
-});
-
 document.querySelector('[data-send-order]')?.addEventListener('click', () => {
   if (!cart.size) {
     openCart();
