@@ -7,7 +7,7 @@ const menuItems = [
   { id: 'chicken-rice', name: 'Chicken & Rice', category: 'plates', tag: 'Plates', description: 'A hearty chicken-and-rice plate.', image: 'chicken-rice.webp', imageAlt: 'Chicken served with rice and greens', price: null },
   { id: 'home-plate', name: 'Home-style Plate', category: 'plates', tag: 'Plates', description: 'A generous plate of rice, chicken and greens.', image: 'home-style-plate.webp', imageAlt: 'Home-style plate with chicken, rice and greens', price: null },
   { id: 'rice-and-stew', name: 'Rice & Stew Plate', category: 'plates', tag: 'Plates', description: 'Rice served with a savoury stew and greens.', image: 'rice-and-stew.webp', imageAlt: 'Rice with a savoury stew and greens', price: null },
-  { id: 'quick-hot-dog', name: 'Quick Mart Hot Dog', category: 'burgers', tag: 'Quick bites', description: 'A hot dog topped with sauce and served in a soft roll.', image: 'hot-dog.webp', imageAlt: 'Hot dog with sauce in a soft roll', price: null },
+  { id: 'firstmeals-hot-dog', name: 'FirstMeals Hot Dog', category: 'burgers', tag: 'Quick bites', description: 'A hot dog topped with sauce and served in a soft roll.', image: 'hot-dog.webp', imageAlt: 'Hot dog with sauce in a soft roll', price: null },
   { id: 'sausages-chips', name: 'Sausages & Chips', category: 'sides', tag: 'Sides', description: 'Sausages served with a generous portion of chips.', image: 'sausages-and-chips.webp', imageAlt: 'Sausages and golden chips on a plate', price: null },
   { id: 'soft-drinks', name: 'Soft Drinks', category: 'drinks', tag: 'Drinks', description: 'Ask the team which cold drinks are available today.', image: 'soft-drinks.webp', imageAlt: 'Assorted bottled soft drinks', price: null },
   { id: 'bottled-drinks', name: 'Bottled Drinks', category: 'drinks', tag: 'Drinks', description: 'A selection of chilled bottled drinks.', image: 'bottled-drinks.webp', imageAlt: 'Colourful bottled drinks in a fridge', price: null },
@@ -110,7 +110,7 @@ document.querySelector('[data-send-order]')?.addEventListener('click', () => {
     const item = menuItems.find((menuItem) => menuItem.id === id);
     return `${quantity} × ${item.name}`;
   });
-  const message = [`Hello Quick Mart, I'd like to place an order.`, `Name: ${customerName}`, '', ...lines, notes ? `\nNotes: ${notes}` : '', '', 'Please confirm availability, total and pickup or delivery details.'].filter(Boolean).join('\n');
+  const message = [`Hello FirstMeals, I'd like to place an order.`, `Name: ${customerName}`, '', ...lines, notes ? `\nNotes: ${notes}` : '', '', 'Please confirm availability, total and pickup or delivery details.'].filter(Boolean).join('\n');
   window.open(`https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
 });
 

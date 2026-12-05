@@ -1,4 +1,4 @@
-:root { --paper:#fff8ed; --paper-deep:#f5e7d2; --ink:#100c0a; --muted:#71645c; --tomato:#d71920; --tomato-dark:#b51219; --gold:#f7c900; --sage:#211613; --line:rgba(16,12,10,.16); --white:#fffaf2; --serif:'Fraunces', Georgia, serif; --sans:'DM Sans', Arial, sans-serif; }
+:root { --paper:#fff8ed; --paper-deep:#f5e7d2; --ink:#100c0a; --muted:#71645c; --tomato:#b5430a; --tomato-dark:#8f3307; --gold:#f8b800; --sage:#075823; --line:rgba(16,12,10,.16); --white:#fffaf2; --serif:'Fraunces', Georgia, serif; --sans:'DM Sans', Arial, sans-serif; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
 body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; }
@@ -40,7 +40,7 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
 @media (max-width: 800px) { .menu-tabs { overflow-x:auto; padding-bottom:1px; gap:23px; scrollbar-width:none; }.menu-tabs::-webkit-scrollbar { display:none; }.menu-card { grid-template-columns:30px minmax(0,1fr); gap:8px; align-items:start; }.menu-card .menu-item-main { display:block; }.menu-card-action { grid-column:2; flex-direction:row; align-items:center; justify-content:space-between; margin-top:12px; }.menu-card-action strong { font-size:13px; }.add-order { padding:8px 10px; }.order-bar { margin-left:0; margin-right:0; align-items:flex-start; flex-direction:column; }.order-bar .button { width:100%; }.order-drawer { padding:26px 20px 24px; }.order-drawer-head h3 { font-size:36px; } }
 
 
-/* Quick Mart: a neighborhood deli, not a generic food template. */
+/* FirstMeals: The Real African Delicatessen. */
 :focus-visible { outline: 3px solid var(--tomato); outline-offset: 4px; }
 .skip-link { position:fixed; z-index:100; top:10px; left:10px; padding:12px 16px; transform:translateY(-160%); background:var(--ink); color:var(--white); font-size:14px; }
 .skip-link:focus { transform:translateY(0); }
@@ -200,3 +200,5 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
     margin-left:calc(50% - 50vw);
   }
 }
+
+.map-lines b { border-color:rgba(248,136,0,.5); }

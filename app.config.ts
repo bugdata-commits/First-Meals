@@ -1,3 +1,3 @@
 export default {
-  logoUrl: "https://raw.githubusercontent.com/bugdata-commits/Quick-Mart/main/public/logo.svg"
+  logoUrl: "https://raw.githubusercontent.com/bugdata-commits/Quick-Mart/main/public/firstmeals-logo.webp"
 };
