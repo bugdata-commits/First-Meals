@@ -202,3 +202,39 @@ h1,h2 { font-family:var(--serif); font-weight:500; letter-spacing:-.055em; line-
 }
 
 .map-lines b { border-color:rgba(248,136,0,.5); }
+
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+body.drawer-open { overflow:hidden; }
+.site-nav a { min-height:44px; display:flex; align-items:center; }
+.order-drawer { overscroll-behavior:contain; }
+.drawer-close { width:44px; height:44px; }
+.quantity-control button { width:44px; height:44px; flex:none; }
+.order-form input, .order-form textarea { border-color:var(--muted); }
+.order-form input:focus-visible, .order-form textarea:focus-visible { outline:3px solid var(--sage); outline-offset:2px; border-color:var(--sage); }
+.order-backdrop { appearance:none; border:0; padding:0; margin:0; cursor:pointer; }
+.story-brand-marquee { position:relative; min-height:50px; padding-right:68px; }
+.marquee-toggle { position:absolute; z-index:1; top:50%; right:4px; min-width:56px; min-height:44px; padding:8px; transform:translateY(-50%); border:1px solid rgba(255,250,242,.38); background:var(--tomato-dark); color:var(--white); font-size:10px; font-weight:700; text-transform:uppercase; cursor:pointer; }
+.marquee-toggle:hover { background:var(--sage); }
+.marquee-toggle:focus-visible { outline-color:var(--gold); }
+@media (max-width:360px) {
+  .menu-list { grid-template-columns:minmax(0,1fr); row-gap:14px; }
+  .menu-card { padding:14px; }
+  .menu-product-image { aspect-ratio:4/3; }
+  .menu-card .menu-item-main h3 { font-size:20px; }
+  .menu-card-action { flex-direction:row; align-items:center; }
+  .menu-card-action .add-order { width:auto; min-width:96px; }
+}
+@media (prefers-reduced-motion:reduce) { .marquee-toggle { display:none; } }
+
+.button-wa:focus-visible { outline-color:var(--sage); }
+.marquee-toggle:focus-visible { outline-color:var(--white); }
+
+/* Maintain readable emphasis for the visit heading on the deep-green panel. */
+.visit-copy h2 em { color: var(--white); }
+
+.location-card-bottom small { color: var(--ink); }
+
+/* Keep keyboard focus rings distinct from each control’s own surface. */
+.skip-link:focus-visible { outline-color: var(--tomato); }
+.button-light:focus-visible { outline-color: var(--gold); }
+.button-wa:focus-visible { outline-color: var(--tomato); }

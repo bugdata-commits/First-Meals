@@ -18,26 +18,34 @@ const menuItems = [
 const productImageRoot = import.meta.env?.PROD ? './products/' : './public/products/';
 const cart = new Map();
 const menuList = document.querySelector('[data-menu-list]');
+const menuStatus = document.querySelector('[data-menu-status]');
 const cartCount = document.querySelector('[data-cart-count]');
 const orderDrawer = document.querySelector('[data-order-drawer]');
 const orderLines = document.querySelector('[data-order-lines]');
-
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const nav = document.querySelector('[data-nav]');
+const filterButtons = [...document.querySelectorAll('[data-filter]')];
+let returnFocusTo = null;
+
+function setNavigation(open) {
+  nav?.classList.toggle('is-open', open);
+  menuToggle?.setAttribute('aria-expanded', String(open));
+  menuToggle?.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+}
+
 menuToggle?.addEventListener('click', () => {
-  const open = nav.classList.toggle('is-open');
-  menuToggle.setAttribute('aria-expanded', String(open));
+  setNavigation(!nav?.classList.contains('is-open'));
 });
-nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  nav.classList.remove('is-open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-}));
+
+nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNavigation(false)));
 
 const priceLabel = (item) => item.price ? `$${item.price.toFixed(2)}` : 'Price on request';
 
 function renderMenu(filter = 'all') {
   if (!menuList) return;
   const visibleItems = menuItems.filter((item) => filter === 'all' || item.category === filter);
+  const filterLabel = filterButtons.find((button) => button.dataset.filter === filter)?.textContent.trim() || 'menu';
+
   menuList.innerHTML = visibleItems.map((item) => `
     <article class="menu-item menu-card" data-category="${item.category}">
       <img class="menu-product-image" src="${productImageRoot}${item.image}" alt="${item.imageAlt}" width="320" height="260" loading="lazy" />
@@ -45,65 +53,154 @@ function renderMenu(filter = 'all') {
       <div class="menu-card-action"><strong>${priceLabel(item)}</strong><button class="add-order" type="button" data-add-item="${item.id}" aria-label="Add ${item.name} to your order">Add <span aria-hidden="true">+</span></button></div>
     </article>
   `).join('');
+
   menuList.querySelectorAll('[data-add-item]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.addItem)));
+  if (menuStatus) {
+    const noun = visibleItems.length === 1 ? 'item' : 'items';
+    const category = filter === 'all' ? 'all categories' : filterLabel;
+    menuStatus.textContent = `Showing ${visibleItems.length} ${noun} in ${category}.`;
+  }
 }
 
-document.querySelectorAll('.menu-tab').forEach((tab) => tab.addEventListener('click', () => {
-  const filter = tab.dataset.filter;
-  document.querySelectorAll('.menu-tab').forEach((item) => {
-    const selected = item === tab;
+filterButtons.forEach((button) => button.addEventListener('click', () => {
+  filterButtons.forEach((item) => {
+    const selected = item === button;
     item.classList.toggle('is-active', selected);
-    item.setAttribute('aria-selected', String(selected));
+    item.setAttribute('aria-pressed', String(selected));
   });
-  renderMenu(filter);
+  renderMenu(button.dataset.filter);
 }));
-
-function addToCart(id) {
-  cart.set(id, (cart.get(id) || 0) + 1);
-  updateCart();
-  openCart();
-}
 
 function updateCart() {
   const count = [...cart.values()].reduce((sum, quantity) => sum + quantity, 0);
   if (cartCount) cartCount.textContent = String(count);
   if (!orderLines) return;
+
   if (!count) {
     orderLines.innerHTML = '<p class="empty-order">Your order is empty. Add a favourite from the menu to get started.</p>';
     return;
   }
+
   orderLines.innerHTML = [...cart.entries()].map(([id, quantity]) => {
     const item = menuItems.find((menuItem) => menuItem.id === id);
-    return `<div class="order-line"><div><strong>${item.name}</strong><small>${priceLabel(item)}</small></div><div class="quantity-control"><button type="button" data-decrease="${id}" aria-label="Remove one ${item.name}">−</button><span>${quantity}</span><button type="button" data-increase="${id}" aria-label="Add one ${item.name}">+</button></div></div>`;
+    return `<div class="order-line"><div><strong>${item.name}</strong><small>${priceLabel(item)}</small></div><div class="quantity-control"><button type="button" data-decrease="${id}" aria-label="Remove one ${item.name}">−</button><span aria-label="Quantity ${quantity}">${quantity}</span><button type="button" data-increase="${id}" aria-label="Add one ${item.name}">+</button></div></div>`;
   }).join('');
-  orderLines.querySelectorAll('[data-increase]').forEach((button) => button.addEventListener('click', () => addToCart(button.dataset.increase)));
-  orderLines.querySelectorAll('[data-decrease]').forEach((button) => button.addEventListener('click', () => {
-    const id = button.dataset.decrease;
-    const next = (cart.get(id) || 1) - 1;
-    if (next <= 0) cart.delete(id); else cart.set(id, next);
+}
+
+function focusQuantityControl(id, preferredAction) {
+  const target = orderLines?.querySelector(`[data-${preferredAction}="${id}"]`)
+    || orderLines?.querySelector(`[data-increase="${id}"], [data-decrease="${id}"]`)
+    || orderDrawer?.querySelector('.drawer-close');
+  target?.focus();
+}
+
+orderLines?.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest('[data-increase], [data-decrease]') : null;
+  if (!button) return;
+  const id = button.dataset.increase || button.dataset.decrease;
+
+  if (button.dataset.increase) {
+    cart.set(id, (cart.get(id) || 0) + 1);
     updateCart();
-  }));
+    focusQuantityControl(id, 'increase');
+    return;
+  }
+
+  const next = (cart.get(id) || 1) - 1;
+  if (next <= 0) cart.delete(id); else cart.set(id, next);
+  updateCart();
+  focusQuantityControl(id, 'decrease');
+});
+
+function addToCart(id) {
+  if (!menuItems.some((item) => item.id === id)) return;
+  cart.set(id, (cart.get(id) || 0) + 1);
+  updateCart();
+  openCart();
 }
 
 function openCart() {
-  orderDrawer?.classList.add('is-open');
-  orderDrawer?.setAttribute('aria-hidden', 'false');
+  if (!orderDrawer) return;
+  if (!orderDrawer.classList.contains('is-open')) {
+    returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  }
+  orderDrawer.removeAttribute('inert');
+  orderDrawer.classList.add('is-open');
+  orderDrawer.setAttribute('aria-hidden', 'false');
   document.body.classList.add('drawer-open');
+  requestAnimationFrame(() => orderDrawer.querySelector('.drawer-close')?.focus());
 }
+
 function closeCart() {
-  orderDrawer?.classList.remove('is-open');
-  orderDrawer?.setAttribute('aria-hidden', 'true');
+  if (!orderDrawer?.classList.contains('is-open')) return;
+  orderDrawer.classList.remove('is-open');
+  orderDrawer.setAttribute('aria-hidden', 'true');
+  orderDrawer.setAttribute('inert', '');
   document.body.classList.remove('drawer-open');
+  const target = returnFocusTo?.isConnected ? returnFocusTo : document.querySelector('[data-open-cart]');
+  returnFocusTo = null;
+  target?.focus();
 }
+
+function drawerFocusables() {
+  return [...orderDrawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+    .filter((element) => element.getClientRects().length > 0);
+}
+
 document.querySelector('[data-open-cart]')?.addEventListener('click', openCart);
 document.querySelectorAll('[data-close-cart]').forEach((button) => button.addEventListener('click', closeCart));
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeCart(); });
+
+document.addEventListener('keydown', (event) => {
+  if (orderDrawer?.classList.contains('is-open')) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeCart();
+      return;
+    }
+    if (event.key === 'Tab') {
+      const focusables = drawerFocusables();
+      const first = focusables[0];
+      const last = focusables.at(-1);
+      if (!first || !last) {
+        event.preventDefault();
+        return;
+      }
+      if (event.shiftKey && (document.activeElement === first || !orderDrawer.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !orderDrawer.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
+  if (event.key === 'Escape' && nav?.classList.contains('is-open')) {
+    setNavigation(false);
+    menuToggle?.focus();
+  }
+});
+
+const marqueeToggle = document.querySelector('[data-marquee-toggle]');
+const marqueeTrack = document.querySelector('.story-brand-marquee-track');
+if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches && marqueeToggle) {
+  marqueeToggle.hidden = true;
+}
+marqueeToggle?.addEventListener('click', () => {
+  const paused = marqueeToggle.getAttribute('aria-pressed') !== 'true';
+  marqueeToggle.setAttribute('aria-pressed', String(paused));
+  marqueeToggle.setAttribute('aria-label', paused ? 'Resume scrolling brand message' : 'Pause scrolling brand message');
+  marqueeToggle.textContent = paused ? 'Play' : 'Pause';
+  if (marqueeTrack) marqueeTrack.style.animationPlayState = paused ? 'paused' : 'running';
+});
 
 document.querySelector('[data-send-order]')?.addEventListener('click', () => {
   if (!cart.size) {
     openCart();
     return;
   }
+
   const customerName = document.querySelector('#customer-name')?.value.trim() || 'Customer';
   const notes = document.querySelector('#order-notes')?.value.trim();
   const lines = [...cart.entries()].map(([id, quantity]) => {
