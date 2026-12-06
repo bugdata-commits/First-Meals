@@ -252,3 +252,78 @@ body.drawer-open { overflow:hidden; }
   .ticker-group { width:100%; flex-wrap:wrap; justify-content:center; gap:10px 24px; padding:0; }
   .ticker-group + .ticker-group { display:none; }
 }
+
+
+/* Footer refresh: give the logo a deliberate brand plaque and make collection terms easy to find. */
+.site-footer { border-top:3px solid var(--gold); padding-top:52px; }
+.footer-top { grid-template-columns:minmax(210px,.9fr) minmax(0,1.2fr) 48px; align-items:start; gap:clamp(24px,4vw,56px); }
+.footer-brand { display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0; }
+.footer-brand > p { grid-column:auto; grid-row:auto; margin:0; }
+.wordmark-footer { display:inline-flex; width:min(100%,248px); max-width:100%; padding:12px 15px; border-left:4px solid var(--gold); border-radius:3px; box-shadow:0 12px 30px rgba(0,0,0,.22); }
+.wordmark-footer .wordmark-image { width:100%; max-width:220px; height:auto; }
+.footer-brand .footer-tagline { color:rgba(255,250,242,.88); font-family:var(--serif); font-size:17px; line-height:1.25; }
+.footer-brand .footer-company-credit { color:rgba(255,250,242,.64); font-size:11px; line-height:1.5; }
+.footer-order-info { display:flex; flex-direction:column; align-items:flex-start; gap:14px; max-width:680px; padding:7px 0 5px 26px; border-left:1px solid rgba(255,250,242,.22); }
+.footer-eyebrow { color:var(--gold); font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; }
+.footer-order-info .footer-policy { max-width:55ch; margin:0; color:rgba(255,250,242,.78); font-family:var(--sans); font-size:13px; line-height:1.6; }
+.footer-policy strong { color:var(--white); font-weight:700; }
+.footer-terms { width:100%; margin-top:2px; border-top:1px solid rgba(255,250,242,.22); }
+.footer-terms summary { display:flex; min-height:48px; align-items:center; justify-content:space-between; gap:16px; color:var(--white); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; cursor:pointer; list-style:none; }
+.footer-terms summary::-webkit-details-marker { display:none; }
+.footer-terms summary::after { content:'+'; color:var(--gold); font-size:19px; line-height:1; }
+.footer-terms[open] summary::after { content:'−'; }
+.footer-terms summary:focus-visible { outline-color:var(--gold); outline-offset:3px; }
+.footer-terms-content { max-width:58ch; padding:0 0 8px; }
+.footer-terms-content p { margin:0 0 10px; color:rgba(255,250,242,.74); font-family:var(--sans); font-size:12px; line-height:1.6; }
+.footer-terms-content p:last-child { margin-bottom:0; }
+.footer-bottom { align-items:center; gap:16px; flex-wrap:wrap; }
+@media (max-width:800px) {
+  .footer-top { grid-template-columns:minmax(0,1fr) 44px; gap:24px 16px; }
+  .footer-brand { grid-column:1; grid-row:1; }
+  .footer-arrow { grid-column:2; grid-row:1; }
+  .footer-order-info { grid-column:1 / -1; grid-row:2; max-width:none; padding:21px 0 0; border-left:0; border-top:1px solid rgba(255,250,242,.22); }
+  .wordmark-footer { width:min(100%,230px); }
+  .wordmark-footer .wordmark-image { max-width:198px; }
+  .footer-brand .footer-tagline { font-size:16px; }
+}
+@media (max-width:400px) {
+  .site-footer { padding:38px 6vw 20px; }
+  .footer-order-info .footer-policy { font-size:12px; }
+}
+
+
+/* Contact-first ordering and the collection/bulk FAQ. */
+.button-order-sms { width:100%; margin-top:20px; border:0; background:var(--tomato); color:var(--white); }
+.button-order-sms:hover { background:var(--tomato-dark); }
+.button-order-sms span { color:var(--gold); }
+.button-order-sms:focus-visible { outline-color:var(--tomato); }
+.order-call-link { display:flex; width:100%; min-height:44px; align-items:center; justify-content:center; margin-top:8px; border:1px solid var(--line); color:var(--ink); font-size:10px; font-weight:700; letter-spacing:.08em; text-align:center; text-transform:uppercase; }
+.order-call-link:hover { border-color:var(--tomato); color:var(--tomato); }
+.order-call-link:focus-visible { outline-color:var(--tomato); }
+.faq-section { background:var(--paper-deep); padding-top:88px; padding-bottom:98px; }
+.faq-layout { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:start; gap:8vw; margin:52px 8vw 0; }
+.faq-intro h2 { font-size:clamp(48px,5.8vw,80px); }
+.faq-intro > p:not(.display-kicker) { max-width:360px; margin:24px 0 0; color:var(--muted); font-size:13px; line-height:1.7; }
+.faq-intro .faq-contact { margin-top:30px; }
+.faq-contact a { color:var(--tomato); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.faq-list { border-top:1px solid var(--line); }
+.faq-item { border-bottom:1px solid var(--line); }
+.faq-item summary { display:flex; min-height:62px; align-items:center; justify-content:space-between; gap:20px; color:var(--ink); cursor:pointer; font-family:var(--serif); font-size:clamp(17px,2vw,21px); line-height:1.2; list-style:none; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:'+'; flex:none; color:var(--tomato); font-family:var(--sans); font-size:20px; line-height:1; }
+.faq-item[open] summary::after { content:'−'; }
+.faq-item summary:focus-visible { outline-color:var(--tomato); outline-offset:2px; }
+.faq-answer { max-width:70ch; padding:0 34px 20px 0; }
+.faq-answer p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+@media (max-width:800px) {
+  .faq-section { padding:58px 6vw 70px; }
+  .faq-layout { grid-template-columns:minmax(0,1fr); gap:24px; margin:28px 0 0; }
+  .faq-intro h2 { font-size:clamp(46px,12vw,68px); }
+  .faq-item summary { min-height:58px; font-size:19px; }
+  .faq-answer { padding:0 8px 18px 0; }
+}
+
+.footer-faq-link { display:inline-flex; min-height:44px; align-items:center; gap:8px; color:var(--gold); font-size:11px; font-weight:700; }
+.footer-faq-link span { font-size:15px; }
+.footer-faq-link:hover { color:var(--white); }
+.footer-faq-link:focus-visible { outline-color:var(--gold); outline-offset:3px; }

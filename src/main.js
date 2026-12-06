@@ -1,4 +1,4 @@
-const WHATSAPP_ORDER_NUMBER = '263717726210';
+const ORDER_PHONE_NUMBER = '+263787094216';
 
 const menuItems = [
   { id: 'quick-burger', name: 'Burger', category: 'burgers', tag: 'Burgers', description: 'A classic burger with fresh toppings, pictured as served.', image: 'burger-classic.webp', imageAlt: 'Beef burger with lettuce, tomato and onion', price: null },
@@ -182,8 +182,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-document.querySelector('[data-send-order]')?.addEventListener('click', () => {
+document.querySelector('[data-send-order]')?.addEventListener('click', (event) => {
   if (!cart.size) {
+    event.preventDefault();
     openCart();
     return;
   }
@@ -194,8 +195,8 @@ document.querySelector('[data-send-order]')?.addEventListener('click', () => {
     const item = menuItems.find((menuItem) => menuItem.id === id);
     return `${quantity} × ${item.name}`;
   });
-  const message = [`Hello FirstMeals, I'd like to place an order.`, `Name: ${customerName}`, '', ...lines, notes ? `\nNotes: ${notes}` : '', '', 'Please confirm availability, total and pickup or delivery details.'].filter(Boolean).join('\n');
-  window.open(`https://wa.me/${WHATSAPP_ORDER_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  const message = [`Hello FirstMeals, I'd like to place an order.`, `Name: ${customerName}`, '', ...lines, notes ? `\nNotes: ${notes}` : '', '', 'Please confirm availability, final total and collection time. I understand all orders are collection only; delivery is not available.'].filter(Boolean).join('\n');
+  event.currentTarget.href = `sms:${ORDER_PHONE_NUMBER}?body=${encodeURIComponent(message)}`;
 });
 
 document.querySelector('[data-year]')?.replaceChildren(String(new Date().getFullYear()));
